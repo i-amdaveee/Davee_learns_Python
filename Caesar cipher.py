@@ -1,20 +1,22 @@
-# Simple Caesar cipher: shift each lowercase letter by `shift` positions.
-def caesar_cipher(text,shift):
- alphabet = "abcdefghijklmnopqrstuvwxyz"  # lowercase letters used for mapping
-  # number of positions to rotate (positive shifts right)
-# Create a rotated alphabet by slicing at `shift` and concatenating the two parts.
-# Example: shift=1 -> 'bcdefghijklmnopqrstuvwxyza'
- shifted_alphabet = alphabet[shift:] + alphabet[:shift]  # fixed rotation
-# Create a translation table mapping each original letter to its shifted counterpart.
-# Only lowercase letters are mapped; other characters are left unchanged.
- translation_table = str.maketrans(alphabet, shifted_alphabet)
-  # plaintext input to encrypt
- encrypted_text = text.translate(translation_table)  # apply mapping to produce ciphertext
+def caesar(text,shift,encrypt=True):
+    if not isinstance(shift,int):
+        return"shift must be an integer Value"
+    if shift<1 or shift>25:
+        return "shift must be an integer between 1 and 25"
+    
+    alphabet="abcdefghijklmnopqrstuvwxyz"
+    if not encrypt:
+        shift=-shift
+    shifted_alphabet=alphabet[shift:] + alphabet[:shift]
+    translation_table=str.maketrans(alphabet+alphabet.upper(),shifted_alphabet+shifted_alphabet.upper())
+    encrypted_text=text.translate(translation_table)
+    return encrypted_text
 
- print(encrypted_text)  # prints: mjqqt btwqi
+def encrypt(text,shift):
+    return caesar(text,shift)
 
- 
- 
- 
- 
-caesar_cipher("hello world",6)
+def decrypt(text,shift):
+    return caesar(text,shift,encrypt=False)
+encrypted_text="Pbhentr vf sbhaq va hayvxryl cynprf."
+decrypted_text=decrypt(encrypted_text,13)
+print(decrypted_text)
